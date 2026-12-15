@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>红卷 · 毛泽东选集数字文创馆</title>
+  <meta name="description" content="红色主题数字文创作品：实体 NFC 纪念卡概念原型、1925至1949真实中国星火时空地图与《毛泽东选集》一至四卷 159 篇完整典藏。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cover-active">
+  <!-- Subtle Offline Rice-Paper Texture -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="xuanFiber">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#xuanFiber)" opacity="0.032" />
+  </svg>
+
+  <!-- =========================================================
+       OPENING IMPRESSION COVER (初始印象页 · Full-Bleed Editorial)
+       ========================================================= -->
+  <section class="impression-cover" id="impressionCover" aria-label="红卷 序幕印象页">
+    <!-- Bespoke Full-Bleed Architectural Artwork (Sunlit Cinnabar Sky + Pagoda/Mountain Dawn + Concentric NFC Waves) -->
+    <div class="cover-art-layer" aria-hidden="true">
+      <svg class="cover-svg-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="dawnGlow" cx="50%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#D43B2E" stop-opacity="0.22" />
+            <stop offset="48%" stop-color="#B82A22" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="ridgeFar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C53B2F" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#FAF6EE" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="ridgeNear" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9E1E1E" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#F2EAE0" stop-opacity="0.92" />
+          </linearGradient>
+        </defs>
+
+        <!-- Radial Rising Sun Aura -->
+        <circle cx="720" cy="330" r="460" fill="url(#dawnGlow)" />
+
+        <!-- Subtle Concentric NFC / Sun Rings -->
+        <circle cx="720" cy="340" r="175" fill="none" stroke="#A31D1D" stroke-opacity="0.13" stroke-width="1" />
+        <circle cx="720" cy="340" r="265" fill="none" stroke="#A67C37" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" />
+        <circle cx="720" cy="340" r="365" fill="none" stroke="#A31D1D" stroke-opacity="0.09" stroke-width="1" />
+        <circle cx="720" cy="340" r="485" fill="none" stroke="#A67C37" stroke-opacity="0.08" stroke-width="1" />
+
+        <!-- Fine Meridian Lines (Hinting at the Geographic Map Inside) -->
+        <line x1="720" y1="0" x2="720" y2="900" stroke="#A31D1D" stroke-opacity="0.06" stroke-width="1" />
+        <line x1="0" y1="340" x2="1440" y2="340" stroke="#A31D1D" stroke-opacity="0.06" stroke-width="1" />
+
+        <!-- Far Mountain Silhouettes (Jinggangshan to Yan'an Horizon) -->
+        <path d="M0,700 Q190,620 380,665 T760,640 T1120,670 T1440,615 L1440,900 L0,900 Z" fill="url(#ridgeFar)" />
+        <!-- Near Mountain Silhouettes -->
+        <path d="M0,765 Q240,695 490,740 T980,715 T1440,750 L1440,900 L0,900 Z" fill="url(#ridgeNear)" />
+      </svg>
+    </div>
+
+    <!-- Borderless Masthead Bleed at y=0 -->
+    <header class="cover-masthead">
+      <div class="cover-brand">
+        <span class="seal-mark" aria-hidden="true">红卷</span>
+        <span class="cover-brand-name">毛泽东选集数字文创馆</span>
+      </div>
+      <div class="cover-years">一九二五至一九四九 · 第一至四卷</div>
+    </header>
+
+    <!-- Monumental Centered Opening Stage -->
+    <div class="cover-center-stage">
+      <!-- Layered Sculptural Emblem Behind Display Headline -->
+      <div class="cover-emblem-layer" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="92" height="92">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#A31D1D" stroke-opacity="0.28" stroke-width="1.2" />
+          <circle cx="60" cy="60" r="44" fill="#A31D1D" fill-opacity="0.06" stroke="#A67C37" stroke-opacity="0.55" stroke-width="1" />
+          <polygon points="60,26 68.5,46.5 90.8,48.3 73.8,62.8 79,84.5 60,72.8 41,84.5 46.2,62.8 29.2,48.3 51.5,46.5" fill="#A31D1D" />
+        </svg>
+      </div>
+
+      <h1 class="cover-display-title">
+        <span class="cd-line">轻触红卷</span>
+        <span class="cd-line cd-accent">重走思想长征</span>
+      </h1>
+
+      <p class="cover-subtitle">
+        一枚随身 NFC 纪念卡，串联真实中国版图十三处历史坐标与《毛泽东选集》一至四卷百五十九篇原著。
+      </p>
+
+      <div class="cover-action-wrap">
+        <button class="cover-enter-btn" id="enterMuseumBtn">
+          <span>启卷入馆</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Typographic Horizon Footer -->
+    <footer class="cover-horizon">
+      <span>广州 · 井冈山 · 古田 · 瑞金 · 延安 · 重庆 · 西柏坡 · 北平</span>
+      <span>按 Enter 或点击按钮步入主展馆</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       MAIN EXHIBITION SHELL (Bright Gallery Light · Natural Scroll)
+       ========================================================= -->
+  <div class="gallery-app hidden" id="galleryApp">
+    <!-- Single-Line Sunlit Gallery Masthead -->
+    <header class="gallery-header" id="galleryHeader">
+      <div class="g-container header-row">
+        <button class="brand-wordmark" data-go-hall="entrance" title="红卷 首页">
+          <span class="seal-mark sm" aria-hidden="true">红卷</span>
+          <span class="brand-name-text">红卷</span>
+        </button>
+
+        <nav class="hall-nav" role="tablist" aria-label="展厅切换">
+          <button class="hall-tab active" data-hall="entrance" role="tab" aria-selected="true">碰一碰</button>
+          <button class="hall-tab" data-hall="map" role="tab" aria-selected="false">星火地图</button>
+          <button class="hall-tab" data-hall="curated" role="tab" aria-selected="false">精读雅阁</button>
+          <button class="hall-tab" data-hall="library" role="tab" aria-selected="false">四卷藏书</button>
+          <button class="hall-tab" data-hall="craft" role="tab" aria-selected="false">造物工坊</button>
+        </nav>
+
+        <div class="header-tools">
+          <button class="tool-link" id="openSearchBtn">全文检索</button>
+          <button class="tool-link" id="footprintBtn">已阅 <strong id="readCountBadge">0</strong></button>
+          <button class="tool-link subtle" id="replayCoverBtn" title="返回初始印象页">序幕</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="gallery-main" id="galleryMain">
+
+      <!-- =====================================================
+           HALL 1: 碰一碰 (NFC 3D Card Flip + Today's Spark)
+           ===================================================== -->
+      <section class="hall active" id="hall-entrance" data-hall="entrance">
+        <div class="g-container hall-pad">
+          <div class="nfc-gallery-split">
+            <!-- Left: Editorial Intro & Primary Tap Action -->
+            <div class="nfc-intro-col">
+              <h1 class="hall-h1">一触即读的红色数字钥匙</h1>
+              <p class="body-prose">
+                把厚重的《毛泽东选集》凝练为一枚 85.6 × 54mm 随身 NFC 纪念卡。手机轻触卡面感应区，立刻抽取今日思想日签，并畅读第一至四卷全部 159 篇原著与 1175 条原版详注。
+              </p>
+
+              <div class="primary-action-area">
+                <button class="btn-crimson-primary" id="simulateNfcBtn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
+                    <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                    <path d="M12.91 4.1a16.1 16.1 0 0 1 0 15.8" />
+                  </svg>
+                  <span>模拟手机碰一碰</span>
+                </button>
+              </div>
+
+              <!-- Today's Spark Result Paper Card -->
+              <div class="spark-sheet" id="dailySparkCard" aria-live="polite">
+                <div class="spark-meta-line">
+                  <span class="spark-caption">今日一签</span>
+                  <span class="spark-keyword" id="sparkTag">实事求是</span>
+                </div>
+                <blockquote class="spark-quote" id="sparkQuote">“没有调查，没有发言权。”</blockquote>
+                <p class="spark-tip" id="sparkTip">遇到拿不准的问题，先别急着空想，走出去做一次真实的一线调研。</p>
+                <div class="spark-foot">
+                  <span class="spark-source" id="sparkSource">出自《反对本本主义》· 1930年5月</span>
+                  <div class="spark-links">
+                    <button class="inline-action" id="sparkMakeBookmarkBtn">定制书签</button>
+                    <button class="inline-action strong" id="sparkReadArticleBtn">精读原文 →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Warm Sunlit Linen Pedestal + 3D Flippable NFC Card -->
+            <div class="nfc-pedestal-col">
+              <div class="nfc-pedestal">
+                <div class="nfc-ripples" id="nfcRipples" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+
+                <div class="nfc-card-scene" id="nfcCardScene" title="点击翻转查看实体 NFC 卡正反面">
+                  <div class="nfc-card-3d" id="nfcCard3d">
+                    <!-- Front Face -->
+                    <div class="nfc-face nfc-front">
+                      <div class="card-foil-sheen"></div>
+                      <div class="card-inner-frame">
+                        <div class="card-top-bar">
+                          <span class="card-series">红卷文创 · NFC 典藏卡</span>
+                          <span class="card-nfc-mark">NFC</span>
+                        </div>
+                        <div class="card-center-art">
+                          <div class="card-emblem">
+                            <svg viewBox="0 0 80 80" width="62" height="62" aria-hidden="true">
+                              <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(232,202,136,0.45)" stroke-width="1" stroke-dasharray="3 3" />
+                              <circle cx="40" cy="40" r="27" fill="none" stroke="rgba(232,202,136,0.82)" stroke-width="1.2" />
+                              <polygon points="40,17 45.8,31.2 61.2,32.4 49.4,42.3 53.1,57.2 40,49.1 26.9,57.2 30.6,42.3 18.8,32.4 34.2,31.2" fill="#E8CA88" />
+                            </svg>
+                          </div>
+                          <div class="card-title-group">
+                            <div class="card-main-title">毛泽东选集</div>
+                            <div class="card-sub-title">第一至四卷 · 随身数字钥匙</div>
+                            <div class="card-motto">实事求是 · 星星之火可以燎原</div>
+                          </div>
+                          <div class="card-vertical-seal">典藏版</div>
+                        </div>
+                        <div class="card-bottom-bar">
+                          <span class="card-serial">NO. 1949-001</span>
+                          <span>NTAG213 · 一触即读</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Back Face (NFC Sensor Zone) -->
+                    <div class="nfc-face nfc-back">
+                      <div class="card-back-frame">
+                        <div class="back-left">
+                          <div class="back-label">实体卡片背面 · 感应指南</div>
+                          <div class="back-heading">手机轻触，开启今日一读</div>
+                          <ol class="back-steps">
+                            <li>开启手机 NFC，顶部轻靠右侧感应环</li>
+                            <li>0.5 秒自动唤起今日日签与时空地图</li>
+                            <li>畅读一至四卷 159 篇原著及详注</li>
+                          </ol>
+                          <div class="back-meta-line">85.6 × 54mm · 350g 触感艺术纸 · 烫哑金</div>
+                        </div>
+                        <div class="back-right">
+                          <div class="tap-ring">
+                            <div class="tap-ring-inner">
+                              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
+                                <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+                                <path d="M12.91 4.1a16.1 16.1 0 0 1 0 15.8" />
+                              </svg>
+                              <span>轻触此处</span>
+                            </div>
+                          </div>
+                          <div class="back-seal-stamp">红卷<br />印制</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pedestal-controls">
+                  <button class="inline-action" id="flipCardBtn">翻转查看背面</button>
+                  <span class="ctrl-sep">·</span>
+                  <button class="inline-action" id="exportCardFrontBtn">导出正面 PNG</button>
+                  <span class="ctrl-sep">·</span>
+                  <button class="inline-action" id="exportCardBackBtn">导出背面 PNG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Typographic Gallery Directory Below -->
+          <div class="hall-directory-band">
+            <button class="dir-row" data-go-hall="map">
+              <div class="dir-main">
+                <h3>星火时空地图</h3>
+                <p>在真实中国版图上漫游 1925 至 1949 十三处历史坐标，完整收录全部 159 篇文献</p>
+              </div>
+              <span class="dir-arrow">进入展厅 →</span>
+            </button>
+            <button class="dir-row" data-go-hall="curated">
+              <div class="dir-main">
+                <h3>精读雅阁</h3>
+                <p>用经典回应青年现实困惑，在中式四眼线装书架翻阅八大核心名篇</p>
+              </div>
+              <span class="dir-arrow">进入展厅 →</span>
+            </button>
+            <button class="dir-row" data-go-hall="library">
+              <div class="dir-main">
+                <h3>四卷藏书楼</h3>
+                <p>第一至四卷 64.3 万字原著全集，支持跨卷全文关键词检索与交互式原版注释</p>
+              </div>
+              <span class="dir-arrow">进入展厅 →</span>
+            </button>
+            <button class="dir-row" data-go-hall="craft">
+              <div class="dir-main">
+                <h3>红卷造物坊</h3>
+                <p>查看 NFC 实体工艺规范与配色体系，实时定制并下载高清竖版金句书签</p>
+              </div>
+              <span class="dir-arrow">进入展厅 →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HALL 2: 星火地图 (Light Relief China Map + Generous Below-the-Fold Articles Ledger)
+           ===================================================== -->
+      <section class="hall" id="hall-map" data-hall="map">
+        <div class="g-container hall-pad">
+          <div class="hall-head-bar">
+            <div>
+              <h1 class="hall-h1">星火时空地图</h1>
+              <p class="body-prose">依据真实省级边界与经纬度坐标，将《毛泽东选集》一至四卷全部 159 篇原著落点中国版图。</p>
+            </div>
+            <div class="map-head-controls">
+              <div class="segmented-control" role="group" aria-label="地图视角切换">
+                <button class="seg-btn active" id="mapOverviewBtn">全国全景</button>
+                <button class="seg-btn" id="mapFocusBtn">聚焦当前坐标</button>
+              </div>
+              <button class="btn-crimson-primary sm" id="mapPlayBtn">
+                <span id="mapPlayIcon">▶</span>
+                <span id="mapPlayLabel">自动演进播放</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Upper Stage: Real China Map + Historical Story Dossier -->
+          <div class="map-upper-grid">
+            <div class="map-frame-box" id="mapSvgWrap">
+              <div class="map-legend-strip">
+                <span><i class="lg-dot active"></i>当前坐标</span>
+                <span><i class="lg-dot visited"></i>已走过足迹</span>
+                <span><i class="lg-line"></i>思想演进弧线</span>
+              </div>
+              <svg id="chinaMapSvg" viewBox="0 0 920 680" role="img" aria-label="1925至1949年毛泽东选集159篇红色足迹中国地图"></svg>
+              <div class="map-hover-tip hidden" id="mapHoverTip"></div>
+              <div class="map-coord-plate" id="mapCoordWatermark">广东省 · 东经 113.26° · 北纬 23.13°</div>
+            </div>
+
+            <aside class="map-story-card" id="mapDetailPanel" aria-live="polite">
+              <!-- Populated dynamically: Historical context, quote, Prev/Next -->
+            </aside>
+          </div>
+
+          <!-- 13-Stop Chronological Timeline Rail -->
+          <div class="map-timeline-band">
+            <div class="timeline-track-wrap">
+              <div class="timeline-progress-bg">
+                <div class="timeline-progress-fill" id="timelineProgressFill"></div>
+              </div>
+              <div class="timeline-nodes" id="mapTimelineNodes" role="tablist" aria-label="1925至1949十三处红色坐标时间轴"></div>
+            </div>
+          </div>
+
+          <!-- Full-Width Naturally Flowing Articles Section for Selected Map Location -->
+          <div class="map-articles-section" id="mapArticlesSection">
+            <div class="map-articles-head">
+              <div>
+                <h2 class="section-h2" id="mapArticlesHeading">广州诞生的《毛选》文献</h2>
+                <p class="muted-meta" id="mapArticlesSub">点击任意篇目即可展开沉浸全文与原版详注</p>
+              </div>
+              <div class="map-articles-tools">
+                <div class="segmented-control" id="mapLedgerTabs"></div>
+                <input type="text" class="clean-input sm hidden" id="mapMiniFilter" placeholder="筛选此地篇名..." />
+              </div>
+            </div>
+
+            <div class="map-articles-grid" id="mapArticlesScroll">
+              <!-- Populated dynamically: spacious 3-column grid with natural vertical scroll! -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HALL 3: 精读雅阁 (Youth Dilemma Wisdom + Thread-Bound Bookshelf)
+           ===================================================== -->
+      <section class="hall" id="hall-curated" data-hall="curated">
+        <div class="g-container hall-pad">
+          <div class="hall-head-bar">
+            <div>
+              <h1 class="hall-h1">精读雅阁</h1>
+              <p class="body-prose">从当代青年的真实困惑切入，再步入中式四眼线装书架精读八大核心名篇。</p>
+            </div>
+            <button class="inline-action strong" data-go-hall="library">前往四卷藏书楼（159篇） →</button>
+          </div>
+
+          <!-- Youth Dilemma Section (Clean Warm Linen Surface, No Nested Card Cages) -->
+          <div class="dilemma-band">
+            <h2 class="section-h2">青年解惑锦囊</h2>
+            <div class="dilemma-tabs" id="dilemmaTabs" role="tablist"></div>
+            <div class="dilemma-stage" id="dilemmaStage"></div>
+          </div>
+
+          <!-- Eight Authentic Thread-Bound Classic Books -->
+          <div class="bookshelf-section">
+            <div class="bookshelf-top">
+              <h2 class="section-h2">八大核心名篇线装书架</h2>
+              <span class="muted-meta">点击任意线装书册展开沉浸全文</span>
+            </div>
+            <div class="thread-bookshelf" id="featuredGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HALL 4: 四卷藏书楼 (Light Gallery Archive + Full-Text Search)
+           ===================================================== -->
+      <section class="hall" id="hall-library" data-hall="library">
+        <div class="g-container hall-pad">
+          <div class="hall-head-bar">
+            <div>
+              <h1 class="hall-h1">四卷藏书楼</h1>
+              <p class="body-prose">完整收录《毛泽东选集》第一至四卷 159 篇原著，共计 64.3 万余字与 1175 条原版注释。</p>
+            </div>
+          </div>
+
+          <!-- Sunlit Warm Linen Volume Tabs (No Black Sidebar!) -->
+          <div class="volume-tabs" id="volumeTabs" role="tablist"></div>
+
+          <div class="library-controls-bar">
+            <div class="volume-summary-text" id="volumeIntroBox"></div>
+
+            <div class="archive-search-row">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                <input type="text" class="clean-input" id="librarySearchInput" placeholder="输入篇名、年代或关键词（如：实践、调研、延安、主要矛盾）" autocomplete="off" />
+                <button class="clear-search-btn hidden" id="clearSearchBtn" aria-label="清除搜索">×</button>
+              </div>
+              <button class="btn-crimson-primary sm" id="fulltextSearchBtn">全文深度检索</button>
+            </div>
+          </div>
+
+          <div class="library-status-row" id="libraryStatusRow"></div>
+
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HALL 5: 造物工坊 (Live Bookmark Canvas + NFC Craft Specs)
+           ===================================================== -->
+      <section class="hall" id="hall-craft" data-hall="craft">
+        <div class="g-container hall-pad">
+          <div class="hall-head-bar">
+            <div>
+              <h1 class="hall-h1">红卷造物坊</h1>
+              <p class="body-prose">实时定制并下载高清竖版中式金句书签，同时完整呈现 NFC 实体纪念卡的工艺方案与设计规范。</p>
+            </div>
+            <div class="craft-top-links">
+              <button class="inline-action strong" id="bpExportFrontBtn">导出 NFC 卡正面 PNG</button>
+              <span class="ctrl-sep">·</span>
+              <button class="inline-action strong" id="bpExportBackBtn">导出 NFC 卡背面 PNG</button>
+            </div>
+          </div>
+
+          <div class="atelier-layout">
+            <!-- Left: Live Bookmark Studio -->
+            <div class="atelier-studio">
+              <h2 class="section-h2">实时红卷书签工坊</h2>
+              <div class="bookmark-studio-grid">
+                <div class="bookmark-preview-stage">
+                  <canvas id="bookmarkCanvas" width="720" height="1200"></canvas>
+                </div>
+
+                <div class="bookmark-controls-col">
+                  <div class="form-group">
+                    <label>装帧主题</label>
+                    <div class="segmented-control full" id="bmStylePicker">
+                      <button class="seg-btn active" data-style="crimson">朱砂典藏</button>
+                      <button class="seg-btn" data-style="paper">宣纸素雅</button>
+                      <button class="seg-btn" data-style="ink">玄墨烫金</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="label-row">
+                      <label for="bmQuoteInput">摘录金句</label>
+                      <button class="inline-action strong" id="bmRandomQuoteBtn">随机换一句</button>
+                    </div>
+                    <textarea id="bmQuoteInput" rows="3" maxlength="120"></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="bmSourceInput">出处篇名</label>
+                    <input type="text" id="bmSourceInput" maxlength="40" />
+                  </div>
+
+                  <div class="form-group-row">
+                    <div class="form-group">
+                      <label for="bmDateInput">年代标注</label>
+                      <input type="text" id="bmDateInput" maxlength="20" />
+                    </div>
+                    <div class="form-group">
+                      <label for="bmTagInput">印章短语（4字内）</label>
+                      <input type="text" id="bmTagInput" maxlength="4" value="实事求是" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="bmSignInput">底部落款与卡片编号</label>
+                    <input type="text" id="bmSignInput" maxlength="36" value="红卷 · NFC 红色数字文创 NO.1949" />
+                  </div>
+
+                  <button class="btn-crimson-primary full" id="downloadBookmarkBtn">
+                    下载高清书签图片 (PNG)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Clean Editorial NFC Craft Blueprint -->
+            <div class="atelier-blueprint">
+              <div class="bp-section">
+                <h2 class="section-h2">线上线下闭环设计</h2>
+                <ol class="flow-steps-list">
+                  <li>
+                    <strong>实体 NFC 纪念卡</strong>
+                    <p>85.6 × 54mm 典藏卡面，内嵌无源 NTAG213 芯片，可作书签随身携带。</p>
+                  </li>
+                  <li>
+                    <strong>手机轻触 0.5 秒唤起</strong>
+                    <p>无需安装任何 App，手机顶部轻触感应环即刻推送今日一签与解惑锦囊。</p>
+                  </li>
+                  <li>
+                    <strong>中国版图与 159 篇深度阅读</strong>
+                    <p>沿 1925 至 1949 真实经纬度坐标漫游，一键展开一至四卷原著与原版注释。</p>
+                  </li>
+                  <li>
+                    <strong>书签二次创作与分享</strong>
+                    <p>阅读任意段落均可摘录制签，导出高清图片打印或用于课堂演示与社交传播。</p>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="bp-section">
+                <h2 class="section-h2">色彩与工艺规格</h2>
+                <div class="swatch-grid">
+                  <div class="swatch-item"><i style="background:#A31D1D"></i><span><strong>朱砂丹红</strong><small>#A31D1D</small></span></div>
+                  <div class="swatch-item"><i style="background:#FAF6EE;border:1px solid #d5cab8"></i><span><strong>宣纸素白</strong><small>#FAF6EE</small></span></div>
+                  <div class="swatch-item"><i style="background:#EFE7D8"></i><span><strong>暖玉亚麻</strong><small>#EFE7D8</small></span></div>
+                  <div class="swatch-item"><i style="background:#A67C37"></i><span><strong>古铜鎏金</strong><small>#A67C37</small></span></div>
+                </div>
+                <dl class="spec-dl">
+                  <div><dt>卡片材质</dt><dd>350g 红色特种触感艺术纸 / 磨砂 PVC</dd></div>
+                  <div><dt>核心芯片</dt><dd>NTAG213 无源 NFC（读取寿命大于 10 万次）</dd></div>
+                  <div><dt>表面工艺</dt><dd>局部烫哑金、五角星浮雕压凹、独立典藏编号</dd></div>
+                  <div><dt>演示兜底</dt><dd>纯静态零外链本地架构，断网环境完整运行</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       IMMERSIVE FULL-TEXT READER OVERLAY
+       ========================================================= -->
+  <div class="reader-overlay hidden" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerArticleTitle">
+    <div class="reader-progress-bar" id="readerProgressBar"></div>
+
+    <div class="reader-topbar">
+      <div class="reader-top-left">
+        <button class="reader-back-btn" id="closeReaderBtn" title="关闭阅读器 (Esc)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5" /><path d="M12 19l-7-7 7-7" /></svg>
+          <span>返回展厅</span>
+        </button>
+        <span class="reader-crumb" id="readerCrumb">第一卷</span>
+      </div>
+
+      <div class="reader-top-controls">
+        <button class="r-ctrl-btn hidden" id="readerTocToggle" title="篇内章节目录">目录</button>
+        <div class="r-ctrl-group" aria-label="字号调整">
+          <button class="r-ctrl-btn" id="fontDecBtn" title="缩小字号">A-</button>
+          <button class="r-ctrl-btn" id="fontIncBtn" title="放大字号">A+</button>
+          <button class="r-ctrl-btn" id="fontStageBtn" title="大屏演讲超大字号">演讲号</button>
+        </div>
+        <div class="r-ctrl-group" aria-label="阅读背景">
+          <button class="r-theme-dot active" data-theme="paper" title="宣纸昼读" style="background:#FAF6EE"></button>
+          <button class="r-theme-dot" data-theme="warm" title="暖笺护眼" style="background:#EFE4CC"></button>
+          <button class="r-theme-dot" data-theme="night" title="墨韵夜间" style="background:#1D1917"></button>
+        </div>
+        <button class="r-ctrl-btn accent" id="readerBookmarkBtn" title="将本篇名句制作成书签">制签</button>
+      </div>
+    </div>
+
+    <aside class="reader-toc-drawer hidden" id="readerTocDrawer">
+      <div class="toc-drawer-head">
+        <strong>篇内章节导航</strong>
+        <button id="closeTocDrawerBtn" aria-label="关闭目录">×</button>
+      </div>
+      <ul class="toc-drawer-list" id="readerTocList"></ul>
+    </aside>
+
+    <div class="reader-scroll" id="readerScroll">
+      <article class="reader-paper" id="readerPaper">
+        <div class="reader-loading" id="readerLoading">正在载入典藏卷册...</div>
+        <div id="readerContent" class="hidden">
+          <header class="article-header">
+            <div class="article-meta-line">
+              <span id="readerVolPill"></span>
+              <span>·</span>
+              <span id="readerPeriodPill"></span>
+              <button class="meta-loc-link hidden" id="readerLocPill" title="在星火时空地图上定位本篇诞生地"></button>
+            </div>
+            <h1 class="article-title" id="readerArticleTitle"></h1>
+            <p class="article-subtitle hidden" id="readerArticleSubtitle"></p>
+            <div class="article-byline">
+              <span id="readerDate"></span>
+              <span>·</span>
+              <span id="readerWordCount"></span>
+              <span>·</span>
+              <span id="readerReadTime"></span>
+            </div>
+          </header>
+
+          <div class="editor-note-box hidden" id="readerEditorNote">
+            <div class="editor-note-label">题解与历史背景</div>
+            <div class="editor-note-text" id="readerEditorNoteText"></div>
+          </div>
+
+          <div class="reader-tip-strip">
+            <span>提示：点击文中红色数字上标可即时弹窗查看原版注释；点击段落右侧「摘录」可直达造物坊定制红卷书签。</span>
+          </div>
+
+          <div class="article-body" id="readerBody"></div>
+
+          <div class="article-stamp-box">
+            <button class="stamp-action-btn" id="stampArticleBtn">
+              <span class="stamp-seal-visual" id="stampSealVisual">
+                <span class="stamp-text">实事求是<br />已阅</span>
+              </span>
+              <span class="stamp-caption" id="stampCaption">读毕盖印 · 记录红色阅读足迹</span>
+            </button>
+          </div>
+
+          <section class="article-notes hidden" id="readerNotesSection">
+            <h2 class="notes-heading">原版注释</h2>
+            <ol class="notes-list" id="readerNotesList"></ol>
+          </section>
+
+          <nav class="article-pager" aria-label="上下篇导航">
+            <button class="pager-btn prev" id="prevArticleBtn">
+              <small>← 上一篇</small>
+              <strong id="prevArticleTitle"></strong>
+            </button>
+            <button class="pager-btn next" id="nextArticleBtn">
+              <small>下一篇 →</small>
+              <strong id="nextArticleTitle"></strong>
+            </button>
+          </nav>
+        </div>
+      </article>
+    </div>
+
+    <div class="footnote-popover hidden" id="footnotePopover" role="tooltip">
+      <div class="fn-pop-head">
+        <strong id="fnPopTitle">原版注释 〔1〕</strong>
+        <button id="closeFnPopBtn" aria-label="关闭注释">×</button>
+      </div>
+      <div class="fn-pop-body" id="fnPopBody"></div>
+    </div>
+  </div>
+
+  <!-- READING FOOTPRINT MODAL -->
+  <div class="modal-overlay hidden" id="footprintModal" role="dialog" aria-modal="true" aria-labelledby="footprintModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="footprintModalTitle">我的红卷阅读印记</h2>
+          <p>每读完一篇并点击篇末红印，将在此集齐红色典藏足迹</p>
+        </div>
+        <button class="modal-close" id="closeFootprintModalBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="footprint-body" id="footprintBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/china-map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
